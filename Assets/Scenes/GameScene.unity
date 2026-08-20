@@ -163,7 +163,7 @@ GameObject:
   m_Component:
   - component: {fileID: 336037367}
   m_Layer: 0
-  m_Name: Spawn Pos Id 2
+  m_Name: Spawn Pos Id 2,5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -330,11 +330,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3059722c601df374aad5389c85034f5c, type: 2}
   - {fileID: 11400000, guid: ef96be28b6a437f418ab96b109a829ca, type: 2}
   - {fileID: 11400000, guid: ae8ccd4f3c891d2459885f9edf05d652, type: 2}
-  earlyMinGapTime: 1.4
-  earlyMaxGapTime: 1.8
-  endMinGapTime: 0.65
-  endMaxGapTime: 0.8
-  difficultyRampDuration: 125
+  - {fileID: 11400000, guid: 00a6de9d1240aa54c87d3aa325ecf094, type: 2}
+  difficultyRampDuration: 130
 --- !u!114 &1159117173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,6 +349,7 @@ MonoBehaviour:
   - {fileID: 336037367}
   - {fileID: 211934965}
   - {fileID: 1513618577}
+  - {fileID: 336037367}
 --- !u!1 &1238373191
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,8 +587,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startSpeed: 5
-  maxSpeed: 15
-  accelerationPerSecond: 0.08
+  maxSpeed: 18
+  accelerationPerSecond: 0.1
   currentSpeed: 0
 --- !u!1001 &599901399514665585
 PrefabInstance:

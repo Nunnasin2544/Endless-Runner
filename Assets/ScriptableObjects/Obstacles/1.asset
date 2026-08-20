@@ -15,9 +15,9 @@ MonoBehaviour:
   ObstacleId: 1
   Prefab: {fileID: 7062212925122890849, guid: 2e1a4db49ff987b418bfa9e7077bb844, type: 3}
   UnlockTime: 0
-  SpawnWeight: 1
+  SpawnWeight: 1.5
   PoolSize: 5
   EarlyMinGapTime: 1.4
   EarlyMaxGapTime: 1.6
-  EndMinGapTime: 0.55
+  EndMinGapTime: 0.6
   EndMaxGapTime: 0.75

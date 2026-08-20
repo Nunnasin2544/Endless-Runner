@@ -20,7 +20,7 @@ public class ObstacleSpawner : MonoBehaviour
         foreach (var data in obstacles)
             ObstaclePool.Instance.PreloadObstacle(data);
 
-        pendingObstacleData = PickRandomAvailableObstacle();
+        pendingObstacleData = PickRandomObstacle();
         nextSpawnDistance = CalculateNextSpawnDistance(pendingObstacleData);
     }
 
@@ -34,9 +34,42 @@ public class ObstacleSpawner : MonoBehaviour
             SpawnObstacle(pendingObstacleData);
             distanceSinceLastSpawn = 0f;
 
-            pendingObstacleData = PickRandomAvailableObstacle();
+            pendingObstacleData = PickRandomObstacle();
             nextSpawnDistance = CalculateNextSpawnDistance(pendingObstacleData);
         }
+    }
+
+    private ObstacleData PickRandomObstacle()
+    {
+        float elapsed = GameSpeedManager.Instance.ElapsedTime;
+
+        List<ObstacleData> available = new();
+        foreach (var data in obstacles)
+        {
+            if (elapsed >= data.UnlockTime)
+                available.Add(data);
+        }
+
+        if (available.Count == 0)
+            return null;
+
+        float totalWeight = 0f;
+
+        foreach (var data in available)
+            totalWeight += data.SpawnWeight;
+
+        float randomValue = Random.Range(0f, totalWeight);
+        float cumulative = 0f;
+
+        foreach (var data in available)
+        {
+            cumulative += data.SpawnWeight;
+
+            if (randomValue <= cumulative)
+                return data;
+        }
+
+        return available[available.Count - 1];
     }
 
     private float CalculateNextSpawnDistance(ObstacleData data)
@@ -61,36 +94,5 @@ public class ObstacleSpawner : MonoBehaviour
 
         Obstacle obj = ObstaclePool.Instance.GetObstacle(data);
         obj.transform.position = obj.transform.parent.position;
-    }
-
-    private ObstacleData PickRandomAvailableObstacle()
-    {
-        float elapsed = GameSpeedManager.Instance.ElapsedTime;
-
-        List<ObstacleData> available = new();
-        foreach (var data in obstacles)
-        {
-            if (elapsed >= data.UnlockTime)
-                available.Add(data);
-        }
-
-        if (available.Count == 0)
-            return null;
-
-        float totalWeight = 0f;
-        foreach (var data in available) totalWeight += data.SpawnWeight;
-
-        float randomValue = Random.Range(0f, totalWeight);
-        float cumulative = 0f;
-
-        foreach (var data in available)
-        {
-            cumulative += data.SpawnWeight;
-
-            if (randomValue <= cumulative)
-                return data;
-        }
-
-        return available[available.Count - 1];
     }
 }
