@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ObstacleSpawner : MonoBehaviour
@@ -41,23 +42,16 @@ public class ObstacleSpawner : MonoBehaviour
 
     private ObstacleData PickRandomObstacle()
     {
-        float elapsed = GameSpeedManager.Instance.ElapsedTime;
+        float score = ScoreManager.Instance.CurrentScore;
 
-        List<ObstacleData> available = new();
-        foreach (var data in obstacles)
-        {
-            if (elapsed >= data.UnlockTime)
-                available.Add(data);
-        }
+        List<ObstacleData> available = obstacles
+            .Where(data => score >= data.UnlockScore && data.SpawnWeight > 0)
+            .ToList();
 
         if (available.Count == 0)
             return null;
 
-        float totalWeight = 0f;
-
-        foreach (var data in available)
-            totalWeight += data.SpawnWeight;
-
+        float totalWeight = available.Sum(data => data.SpawnWeight);
         float randomValue = Random.Range(0f, totalWeight);
         float cumulative = 0f;
 
@@ -69,7 +63,7 @@ public class ObstacleSpawner : MonoBehaviour
                 return data;
         }
 
-        return available[available.Count - 1];
+        return available[^1];
     }
 
     private float CalculateNextSpawnDistance(ObstacleData data)

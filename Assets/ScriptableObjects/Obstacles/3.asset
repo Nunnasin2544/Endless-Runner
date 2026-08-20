@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ObstacleId: 3
   Prefab: {fileID: 7062212925122890849, guid: 82b4d562bb458194c814ba95c2734cc5, type: 3}
-  UnlockTime: 15
+  UnlockScore: 50
   SpawnWeight: 1
   PoolSize: 5
   EarlyMinGapTime: 1.4
