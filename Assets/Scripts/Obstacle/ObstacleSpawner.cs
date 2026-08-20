@@ -7,22 +7,11 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField]
     private List<ObstacleData> obstacles;
 
-    [Header("Gap Settings")]
-    [SerializeField]
-    private float earlyMinGapTime = 1.2f;
-
-    [SerializeField]
-    private float earlyMaxGapTime = 1.6f;
-
-    [SerializeField]
-    private float endMinGapTime = 0.6f;
-
-    [SerializeField]
-    private float endMaxGapTime = 0.85f;
-
+    [Header("Difficult Settings")]
     [SerializeField]
     private float difficultyRampDuration = 90f;
 
+    private ObstacleData pendingObstacleData;
     private float distanceSinceLastSpawn = 0f;
     private float nextSpawnDistance;
 
@@ -30,8 +19,9 @@ public class ObstacleSpawner : MonoBehaviour
     {
         foreach (var data in obstacles)
             ObstaclePool.Instance.PreloadObstacle(data);
-        
-        nextSpawnDistance = CalculateNextSpawnDistance();
+
+        pendingObstacleData = PickRandomAvailableObstacle();
+        nextSpawnDistance = CalculateNextSpawnDistance(pendingObstacleData);
     }
 
     private void Update()
@@ -41,31 +31,31 @@ public class ObstacleSpawner : MonoBehaviour
 
         if (distanceSinceLastSpawn >= nextSpawnDistance)
         {
-            SpawnObstacle();
+            SpawnObstacle(pendingObstacleData);
             distanceSinceLastSpawn = 0f;
-            nextSpawnDistance = CalculateNextSpawnDistance();
+
+            pendingObstacleData = PickRandomAvailableObstacle();
+            nextSpawnDistance = CalculateNextSpawnDistance(pendingObstacleData);
         }
     }
 
-    private float CalculateNextSpawnDistance()
+    private float CalculateNextSpawnDistance(ObstacleData data)
     {
         float speed = GameSpeedManager.Instance.CurrentSpeed;
         float elapsed = GameSpeedManager.Instance.ElapsedTime;
 
         float difficulty = Mathf.Clamp01(elapsed / difficultyRampDuration);
 
-        float currentMinGap = Mathf.Lerp(earlyMinGapTime, endMinGapTime, difficulty);
-        float currentMaxGap = Mathf.Lerp(earlyMaxGapTime, endMaxGapTime, difficulty);
+        float currentMinGap = Mathf.Lerp(data.EarlyMinGapTime, data.EndMinGapTime, difficulty);
+        float currentMaxGap = Mathf.Lerp(data.EarlyMaxGapTime, data.EndMaxGapTime, difficulty);
 
         float gapTime = Random.Range(currentMinGap, currentMaxGap);
 
         return speed * gapTime;
     }
 
-    private void SpawnObstacle()
+    private void SpawnObstacle(ObstacleData data)
     {
-        ObstacleData data = PickRandomAvailableObstacle();
-
         if (data == null)
             return;
 

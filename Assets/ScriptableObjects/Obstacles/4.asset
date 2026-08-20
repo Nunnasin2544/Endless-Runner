@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f3c2cdba7b48d7409cb4ac5b8280a96, type: 3}
+  m_Name: 4
+  m_EditorClassIdentifier: 
+  ObstacleId: 4
+  Prefab: {fileID: 7062212925122890849, guid: 50fd6818b10b38d4ab0421d294763440, type: 3}
+  UnlockTime: 40
+  SpawnWeight: 1
+  PoolSize: 5
+  EarlyMinGapTime: 1.4
+  EarlyMaxGapTime: 1.6
+  EndMinGapTime: 0.5
+  EndMaxGapTime: 0.6
