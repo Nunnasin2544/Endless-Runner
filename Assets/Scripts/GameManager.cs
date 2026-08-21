@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,19 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private float currentSpeed = 0f; // for test
+
+    [Header("Hit Feedback")]
+    [SerializeField]
+    private CameraShake targetCamera;
+
+    [SerializeField]
+    private float shakeDuration = 0.2f;
+
+    [SerializeField]
+    private float shakeMagnitude = 0.15f;
+
+    [SerializeField]
+    private float hitStopDuration = 0.05f;
 
     [Header("Result Settings")]
     [SerializeField]
@@ -61,7 +75,32 @@ public class GameManager : MonoBehaviour
         currentSpeed = CurrentSpeed;
     }
 
-    public void SetGameOver()
+    public void OnGameOver()
+    {
+        StartCoroutine(GameOverSequence());
+    }
+
+    private IEnumerator GameOverSequence()
+    {
+        ScoreManager.Instance.SubmitFinalScore();
+
+        targetCamera.Shake(shakeDuration, shakeMagnitude);
+        yield return DoHitStop(hitStopDuration);
+
+        SetGameOver();
+    }
+
+    private IEnumerator DoHitStop(float duration)
+    {
+        float previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+
+        yield return new WaitForSecondsRealtime(duration);
+
+        Time.timeScale = previousTimeScale;
+    }
+
+    private void SetGameOver()
     {
         IsGameOver = true;
 

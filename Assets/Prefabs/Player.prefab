@@ -181,6 +181,7 @@ MonoBehaviour:
     m_Bits: 64
   normalScaleY: 1
   crouchScaleY: 0.5
+  destroyEffect: {fileID: 2109903800440049015, guid: 21d45ffad57691742977b200cfc31868, type: 3}
 --- !u!1 &6897284840123966328
 GameObject:
   m_ObjectHideFlags: 0

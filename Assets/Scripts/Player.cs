@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
 {
@@ -26,20 +27,30 @@ public class Player : MonoBehaviour
     [SerializeField]
     private float crouchScaleY = 0.5f;
 
+    [Header("Particle Effect")]
+    [SerializeField]
+    private ParticleSystem destroyEffect;
+
     private Rigidbody2D rb;
+    private SpriteRenderer playerSprite;
     private bool isGrounded;
     private bool isCrouching = false;
 
     private bool jumpRequested = false;
     private bool jumpCutRequested = false;
+    private bool isCollided = false;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        playerSprite = GetComponent<SpriteRenderer>();
     }
 
     private void Update()
     {
+        if (isCollided)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
             jumpRequested = true;
 
@@ -87,10 +98,17 @@ public class Player : MonoBehaviour
     {
         if (collider.CompareTag("Obstacle"))
         {
-            GameManager.Instance.SetGameOver();
-            ScoreManager.Instance.SubmitFinalScore();
+            GameManager.Instance.OnGameOver();
 
-            Destroy(gameObject);
+            isCollided = true;
+            playerSprite.enabled = false;
+            rb.bodyType = RigidbodyType2D.Static;
+
+            ParticleSystem effect = Instantiate(destroyEffect, transform);
+            var main = effect.main;
+
+            Destroy(effect, main.duration);
+            Destroy(gameObject, main.duration);
         }
     }
 }
