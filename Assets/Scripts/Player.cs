@@ -30,6 +30,9 @@ public class Player : MonoBehaviour
     private bool isGrounded;
     private bool isCrouching = false;
 
+    private bool jumpRequested = false;
+    private bool jumpCutRequested = false;
+
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -38,10 +41,10 @@ public class Player : MonoBehaviour
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
-            rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            jumpRequested = true;
 
-        if (Input.GetKeyUp(KeyCode.Space) && rb.velocity.y > 0)
-            rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * jumpCutMultiplier);
+        if (Input.GetKeyUp(KeyCode.Space))
+            jumpCutRequested = true;
 
         isCrouching = Input.GetKey(KeyCode.DownArrow) && isGrounded;
         HandleCrouchScale();
@@ -49,6 +52,20 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (jumpRequested)
+        {
+            rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            jumpRequested = false;
+        }
+
+        if (jumpCutRequested)
+        {
+            if (rb.velocity.y > 0)
+                rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * jumpCutMultiplier);
+
+            jumpCutRequested = false;
+        }
+
         isGrounded = Physics2D.OverlapCircle(footPosition.position, checkRadius, groundLayer);
     }
 
