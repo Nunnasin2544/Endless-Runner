@@ -8,11 +8,15 @@ public class ScoreManager : MonoBehaviour
     public static int HighScore { get; private set; }
 
     [Header("UI")]
-    [SerializeField] private TMP_Text scoreText;
-    [SerializeField] private TMP_Text highScoreText;
+    [SerializeField]
+    private TMP_Text scoreText;
+
+    [SerializeField]
+    private TMP_Text highScoreText;
 
     [Header("Score Settings")]
-    [SerializeField] private float scoreMultiplier = 1f;
+    [SerializeField]
+    private float scoreMultiplier = 1f;
     
     private void Awake()
     {
@@ -32,7 +36,10 @@ public class ScoreManager : MonoBehaviour
 
     private void Update()
     {
-        float speed = GameSpeedManager.Instance.CurrentSpeed;
+        if (GameManager.Instance.IsGameOver)
+            return;
+
+        float speed = GameManager.Instance.CurrentSpeed;
         CurrentScore += speed * scoreMultiplier * Time.deltaTime;
 
         UpdateScoreUI();
@@ -41,13 +48,13 @@ public class ScoreManager : MonoBehaviour
     private void UpdateScoreUI()
     {
         if (scoreText != null)
-            scoreText.text = $"Score: {Mathf.FloorToInt(CurrentScore):N0}";
+            scoreText.text = $"{Mathf.FloorToInt(CurrentScore):N0}";
     }
 
     private void UpdateHighScoreUI()
     {
         if (highScoreText != null)
-            highScoreText.text = HighScore.ToString();
+            highScoreText.text = $"Hight Score: {HighScore:N0}";
     }
 
     public void SubmitFinalScore()
@@ -56,7 +63,5 @@ public class ScoreManager : MonoBehaviour
 
         if (finalScore > HighScore)
             HighScore = finalScore;
-
-        UpdateHighScoreUI();
     }
 }

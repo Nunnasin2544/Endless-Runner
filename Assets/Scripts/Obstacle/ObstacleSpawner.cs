@@ -27,7 +27,10 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void Update()
     {
-        float speed = GameSpeedManager.Instance.CurrentSpeed;
+        if (GameManager.Instance.IsGameOver)
+            return;
+
+        float speed = GameManager.Instance.CurrentSpeed;
         distanceSinceLastSpawn += speed * Time.deltaTime;
 
         if (distanceSinceLastSpawn >= nextSpawnDistance)
@@ -68,8 +71,8 @@ public class ObstacleSpawner : MonoBehaviour
 
     private float CalculateNextSpawnDistance(ObstacleData data)
     {
-        float speed = GameSpeedManager.Instance.CurrentSpeed;
-        float elapsed = GameSpeedManager.Instance.ElapsedTime;
+        float speed = GameManager.Instance.CurrentSpeed;
+        float elapsed = GameManager.Instance.ElapsedTime;
 
         float difficulty = Mathf.Clamp01(elapsed / difficultyRampDuration);
 

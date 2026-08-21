@@ -65,4 +65,15 @@ public class Player : MonoBehaviour
 
         transform.localScale = new Vector3(transform.localScale.x, targetScaleY, transform.localScale.z);
     }
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (collider.CompareTag("Obstacle"))
+        {
+            GameManager.Instance.SetGameOver();
+            ScoreManager.Instance.SubmitFinalScore();
+
+            Destroy(gameObject);
+        }
+    }
 }
